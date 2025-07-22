@@ -7,17 +7,17 @@ import (
 	"os"
 )
 
-
 func main() {
-	port:="8989"
-
 	if len(os.Args) > 2 {
-		fmt.Println("[USAGE]: go run .  OR go run port")
+		fmt.Println("[USAGE]: ./TCPChat $port")
+		return
 	}
+
+	port := "8989"
 	if len(os.Args) == 2 {
-		port=os.Args[1]
+		port = os.Args[1]
 	}
-	
+
 	address := ":" + port
 	listener, err := net.Listen("tcp", address)
 	if err != nil {
@@ -25,7 +25,7 @@ func main() {
 	}
 	defer listener.Close()
 
-	fmt.Printf(" Listening on port %s...\n", port)
+	fmt.Printf("Listening on port %s...\n", port)
 
 	for {
 		conn, err := listener.Accept()
@@ -34,7 +34,6 @@ func main() {
 			continue
 		}
 
-		fmt.Println("New client connected:", conn.RemoteAddr())
-		conn.Close()
+		go handleClient(conn)
 	}
 }
