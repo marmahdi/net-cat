@@ -19,7 +19,12 @@ func loadWelcomeArt() string {
 
 // handleClient manages a new client connection
 func handleClient(conn net.Conn) {
-	defer conn.Close()
+	defer func() {
+		mutex.Lock()
+		delete(clients, conn)
+		mutex.Unlock()
+		conn.Close()
+	}()
 
 	asciiArt := loadWelcomeArt()
 	conn.Write([]byte(asciiArt))
@@ -40,4 +45,27 @@ func handleClient(conn net.Conn) {
 
 	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr())
 	conn.Write([]byte("Welcome, " + name + "!\n"))
+
+
+	//continue sending and receiving msg
+	for {
+		msg, err := reader.ReadString('\n')
+		if err != nil {
+			break
+		}
+		msg = strings.TrimSpace(msg)
+		if msg == "" {
+			continue
+		}
+
+		timestamped := fmt.Sprintf("[%s]: %s\n", name, msg)
+
+		mutex.Lock()
+		for c := range clients {
+			if c != conn {
+				c.Write([]byte(timestamped))
+			}
+		}
+		mutex.Unlock()
+	}
 }
