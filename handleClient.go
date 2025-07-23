@@ -21,7 +21,13 @@ func loadWelcomeArt() string {
 func handleClient(conn net.Conn) {
 	defer func() {
 		mutex.Lock()
-		delete(clients, conn)
+		if client, ok := clients[conn]; ok {
+			leaveMsg := fmt.Sprintf("%s has left the chat...\n", client.Name)
+			delete(clients, conn)
+			for c := range clients {
+				c.Write([]byte(leaveMsg))
+			}
+		}
 		mutex.Unlock()
 		conn.Close()
 	}()
@@ -30,12 +36,38 @@ func handleClient(conn net.Conn) {
 	conn.Write([]byte(asciiArt))
 
 	reader := bufio.NewReader(conn)
-	name, _ := reader.ReadString('\n')
-	name = strings.TrimSpace(name)
 
-	if name == "" {
-		conn.Write([]byte("Name cannot be empty. Disconnecting...\n"))
-		return
+	var name string
+	for {
+		conn.Write([]byte("[ENTER YOUR NAME]: "))
+		nameInput, err := reader.ReadString('\n')
+		if err != nil {
+			conn.Write([]byte("Error reading name. Disconnecting...\n"))
+			return
+		}
+		name = strings.TrimSpace(nameInput)
+
+		if name == "" {
+			conn.Write([]byte("Name cannot be empty. Try again.\n"))
+			continue
+		}
+
+		// Check for duplicate name
+		mutex.Lock()
+		duplicate := false
+		for _, client := range clients {
+			if strings.EqualFold(client.Name, name) { // case-insensitive match
+				duplicate = true
+				break
+			}
+		}
+		mutex.Unlock()
+
+		if duplicate {
+			conn.Write([]byte("This name is already taken. Please choose another one.\n"))
+			continue
+		}
+		break
 	}
 
 	// Store client
@@ -46,8 +78,17 @@ func handleClient(conn net.Conn) {
 	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr())
 	conn.Write([]byte("Welcome, " + name + "!\n"))
 
+	// Announce to other clients
+	joinMsg := fmt.Sprintf("%s has joined the chat...\n", name)
+	mutex.Lock()
+	for c := range clients {
+		if c != conn {
+			c.Write([]byte(joinMsg))
+		}
+	}
+	mutex.Unlock()
 
-	//continue sending and receiving msg
+	// Message handling loop
 	for {
 		msg, err := reader.ReadString('\n')
 		if err != nil {
@@ -69,3 +110,4 @@ func handleClient(conn net.Conn) {
 		mutex.Unlock()
 	}
 }
+
