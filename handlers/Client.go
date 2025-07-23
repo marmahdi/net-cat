@@ -1,0 +1,46 @@
+package handlers
+
+import (
+	"fmt"
+	"net"
+)
+
+// handleClient manages a new client connection
+func HandleClient(conn net.Conn) {
+	defer disconnectClient(conn)
+
+	showWelcomeMessage(conn)
+
+	name, ok := promptForName(conn)
+	if !ok {
+		return
+	}
+
+	registerClient(conn, name)
+	announce(fmt.Sprintf("%s has joined the chat...\n", name), conn)
+
+	handleMessages(conn, name)
+}
+
+
+func registerClient(conn net.Conn, name string) {
+	mutex.Lock()
+	clients[conn] = Client{Name: name, Conn: conn}
+	mutex.Unlock()
+
+	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr())
+	conn.Write([]byte("Welcome, " + name + "!\n"))
+}
+
+func disconnectClient(conn net.Conn) {
+	mutex.Lock()
+	if client, ok := clients[conn]; ok {
+		leaveMsg := fmt.Sprintf("%s has left the chat...\n", client.Name)
+		delete(clients, conn)
+		mutex.Unlock() // unlock early so announce can lock again
+		announce(leaveMsg, conn)
+	} else {
+		mutex.Unlock()
+	}
+	conn.Close()
+}

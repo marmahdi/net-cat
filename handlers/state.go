@@ -1,8 +1,9 @@
-package main
+package handlers
 
 import (
 	"net"
 	"sync"
+	
 )
 
 type Client struct {

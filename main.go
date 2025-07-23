@@ -5,6 +5,7 @@ import (
 	"log"
 	"net"
 	"os"
+	"net-cat/handlers"
 )
 
 func main() {
@@ -34,6 +35,6 @@ func main() {
 			continue
 		}
 
-		go handleClient(conn)
+		go handlers.HandleClient(conn)
 	}
 }
