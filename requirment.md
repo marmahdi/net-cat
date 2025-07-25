@@ -1,5 +1,5 @@
 1.connect clients ✅
-* max 10🔴
+* max 10 ✅
 
 2. enter name ✅
 * should be english (only ascii char)🔴
@@ -15,3 +15,5 @@
 
 5. date and time and name stamp 🔴
  [2020-01-20 16:03:43][Yenlik]:hello
+
+6. ./TCPChat : understand what is it 🔴

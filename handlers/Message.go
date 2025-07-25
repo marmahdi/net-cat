@@ -20,6 +20,7 @@ func handleMessages(conn net.Conn, name string) {
 			continue
 		}
 
+		//timestap we need to add it here with ascii
 		timestamped := fmt.Sprintf("[%s]: %s\n", name, msg)
 		announce(timestamped, conn)
 	}

@@ -18,6 +18,8 @@ func promptForName(conn net.Conn) (string, bool) {
 		}
 		name := strings.TrimSpace(nameInput)
 
+		//ascii
+
 		if name == "" {
 			conn.Write([]byte("Name cannot be empty. Try again.\n"))
 			continue
@@ -36,6 +38,7 @@ func isNameTaken(name string) bool {
 	mutex.Lock()
 	defer mutex.Unlock()
 
+	//client.Name == name
 	for _, client := range clients {
 		if strings.EqualFold(client.Name, name) {
 			return true
