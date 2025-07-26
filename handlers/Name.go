@@ -18,7 +18,19 @@ func promptForName(conn net.Conn) (string, bool) {
 		}
 		name := strings.TrimSpace(nameInput)
 
-		//ascii
+		
+		invalidChar := false
+		for _, c := range name {
+			if (c != '\n' && (c < 32 || c > 126)) || c == '?' {
+				invalidChar = true
+				break
+			}
+		}
+
+		if invalidChar {
+			conn.Write([]byte("Error: name contains non-ASCII characters!\n"))
+			continue
+		}
 
 		if name == "" {
 			conn.Write([]byte("Name cannot be empty. Try again.\n"))

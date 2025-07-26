@@ -6,6 +6,8 @@ import (
 	
 )
 
+var chatHistory []string
+
 type Client struct {
 	Name string
 	Conn net.Conn

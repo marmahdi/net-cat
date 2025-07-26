@@ -17,6 +17,13 @@ func HandleClient(conn net.Conn) {
 	}
 
 	registerClient(conn, name)
+
+	mutex.Lock()
+	for _, line := range chatHistory {
+		conn.Write([]byte(line))
+	}
+	mutex.Unlock()
+
 	announce(fmt.Sprintf("%s has joined our chat...\n", name), conn)
 
 	handleMessages(conn, name)
@@ -28,7 +35,8 @@ func registerClient(conn net.Conn, name string) {
 	mutex.Unlock()
 
 	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr()) //?!
-	conn.Write([]byte("Welcome, " + name + "!\n"))              //??
+	conn.Write([]byte("Welcome, " + name + "!\n"))
+
 }
 
 func disconnectClient(conn net.Conn) {
