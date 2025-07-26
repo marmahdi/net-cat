@@ -24,7 +24,9 @@ func HandleClient(conn net.Conn) {
 	}
 	mutex.Unlock()
 
-	announce(fmt.Sprintf("%s has joined our chat...\n", name), conn)
+	joinMsg := fmt.Sprintf("%s has joined our chat...\n", name)
+	announce(joinMsg, conn)
+	conn.Write([]byte(joinMsg))
 
 	handleMessages(conn, name)
 }
