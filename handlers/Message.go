@@ -24,7 +24,7 @@ func handleMessages(conn net.Conn, name string) {
 		// ASCII validation
 		invalidChar := false
 		for _, c := range msg {
-			if (c != '\n' && (c < 32 || c > 126)) || c == '?' {
+			if (c != '\n' && (c < 32 || c > 126)) /*|| c == '?' */{
 				invalidChar = true
 				break
 			}
