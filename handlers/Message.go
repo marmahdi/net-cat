@@ -11,8 +11,6 @@ import (
 func handleMessages(conn net.Conn, name string) {
 	reader := bufio.NewReader(conn)
 
-
-
 	for {
 		msg, err := reader.ReadString('\n')
 		if err != nil {
@@ -34,7 +32,7 @@ func handleMessages(conn net.Conn, name string) {
 
 		if invalidChar {
 			conn.Write([]byte("Error: message contains non-ASCII characters!\n"))
-		
+
 			continue
 		}
 
@@ -45,11 +43,12 @@ func handleMessages(conn net.Conn, name string) {
 		announce(formatted, conn)
 
 		// Echo message back to sender
-		conn.Write([]byte(formatted))
+		yellow := "\033[33m"
+		reset := "\033[0m"
+		conn.Write([]byte(yellow + formatted + reset))
 
 	}
 }
-
 
 func announce(message string, excludeConn net.Conn) {
 	mutex.Lock()
