@@ -3,6 +3,7 @@ package handlers
 import (
 	"fmt"
 	"net"
+	"strings"
 )
 
 // handleClient manages a new client connection
@@ -33,12 +34,14 @@ func HandleClient(conn net.Conn) {
 
 func registerClient(conn net.Conn, name string) {
 	mutex.Lock()
-	clients[conn] = Client{Name: name, Conn: conn}
+	clients[conn] = Client{
+		Name:       name,
+		Conn:       conn,
+		IsTerminal: isTerminal(conn),
+	}
 	mutex.Unlock()
 
-	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr()) //?!
-	// conn.Write([]byte("Welcome, " + name + "!\n"))
-
+	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr())
 }
 
 func disconnectClient(conn net.Conn) {
@@ -54,4 +57,13 @@ func disconnectClient(conn net.Conn) {
 		mutex.Unlock()
 	}
 	conn.Close()
+}
+
+func isTerminal(conn net.Conn) bool {
+	addr := conn.RemoteAddr().String()
+	// Assume any local address is TUI (for dev use only)
+	if strings.HasPrefix(addr, "127.0.0.1") || strings.HasPrefix(addr, "[::1]") {
+		return false // TUI client
+	}
+	return true // raw terminal
 }

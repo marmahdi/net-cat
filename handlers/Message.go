@@ -7,11 +7,12 @@ import (
 	"strings"
 	"time"
 )
+
 func handleMessages(conn net.Conn, name string) {
 	reader := bufio.NewReader(conn)
 
-		// Initial prompt when chat starts
-	conn.Write([]byte(fmt.Sprintf("[%s]: ", name)))
+
+
 	for {
 		msg, err := reader.ReadString('\n')
 		if err != nil {
@@ -19,8 +20,6 @@ func handleMessages(conn net.Conn, name string) {
 		}
 		msg = strings.TrimSpace(msg)
 		if msg == "" {
-			// Empty message; just show prompt again
-			conn.Write([]byte(fmt.Sprintf("[%s]: ", name)))
 			continue
 		}
 
@@ -35,7 +34,7 @@ func handleMessages(conn net.Conn, name string) {
 
 		if invalidChar {
 			conn.Write([]byte("Error: message contains non-ASCII characters!\n"))
-			conn.Write([]byte(fmt.Sprintf("[%s]: ", name)))
+		
 			continue
 		}
 
@@ -43,14 +42,11 @@ func handleMessages(conn net.Conn, name string) {
 		timestamp := time.Now().Format("2006-01-02 15:04:05")
 		formatted := fmt.Sprintf("[%s][%s]: %s\n", timestamp, name, msg)
 
-		
 		announce(formatted, conn)
 
-		// Echo message to sender
+		// Echo message back to sender
 		conn.Write([]byte(formatted))
 
-		// Reprint input prompt for sender
-		conn.Write([]byte(fmt.Sprintf("[%s]: ", name)))
 	}
 }
 
