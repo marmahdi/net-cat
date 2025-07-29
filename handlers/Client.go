@@ -3,7 +3,6 @@ package handlers
 import (
 	"fmt"
 	"net"
-	"time"
 )
 
 // handleClient manages a new client connection
@@ -25,7 +24,6 @@ func HandleClient(conn net.Conn) {
 	}
 	mutex.Unlock()
 
-	
 	joinMsg := fmt.Sprintf("%s has joined our chat...\n", name)
 	announce(joinMsg, conn)
 	conn.Write([]byte(joinMsg))
@@ -46,7 +44,7 @@ func registerClient(conn net.Conn, name string) {
 func disconnectClient(conn net.Conn) {
 	mutex.Lock()
 	if client, ok := clients[conn]; ok {
-		
+
 		leaveMsg := fmt.Sprintf("%s has left our chat...\n", client.Name)
 
 		delete(clients, conn)
