@@ -30,18 +30,20 @@ func HandleClient(conn net.Conn) {
 	conn.Write([]byte(joinMsg))
 
 	handleMessages(conn, name)
+
+	History(chatHistory)
 }
 
 func registerClient(conn net.Conn, name string) {
 	mutex.Lock()
-	clients[conn] = Client{
-		Name: name,
-		Conn: conn,
-	}
+	clients[conn] = &Client{Name: name, Conn: conn}
 	mutex.Unlock()
 
-	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr())
+	fmt.Printf(" %s joined from %s\n", name, conn.RemoteAddr()) //?!
+	conn.Write([]byte("Welcome, " + name + "!\n"))
+
 }
+
 
 func disconnectClient(conn net.Conn) {
 	mutex.Lock()

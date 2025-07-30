@@ -13,5 +13,5 @@ type Client struct {
 	Conn net.Conn
 }
 
-var clients = make(map[net.Conn]Client)
+var clients = map[net.Conn]*Client{}
 var mutex = &sync.Mutex{}

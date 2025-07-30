@@ -18,7 +18,6 @@ func promptForName(conn net.Conn) (string, bool) {
 		}
 		name := strings.TrimSpace(nameInput)
 
-		
 		invalidChar := false
 		for _, c := range name {
 			if (c != '\n' && (c < 32 || c > 126)) || c == '?' {
@@ -50,7 +49,6 @@ func isNameTaken(name string) bool {
 	mutex.Lock()
 	defer mutex.Unlock()
 
-	//client.Name == name
 	for _, client := range clients {
 		if strings.EqualFold(client.Name, name) {
 			return true
