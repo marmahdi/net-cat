@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"net"
+	"os"
 	"strings"
 
 	"github.com/jroimartin/gocui"
@@ -63,9 +64,13 @@ func listenToServer(g *gocui.Gui) {
 }
 
 func main() {
-	
 	var err error
-	conn, err = net.Dial("tcp", "localhost:8989")
+
+	port := "8989"
+	if len(os.Args) > 1 {
+		port = os.Args[1] // Use custom port if provided
+	}
+	conn, err = net.Dial("tcp", "localhost:"+port)
 	if err != nil {
 		panic(err)
 	}
@@ -98,5 +103,3 @@ func main() {
 		panic(err)
 	}
 }
-
-

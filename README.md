@@ -10,13 +10,13 @@ A simple terminal-based TCP chat system built in Go, supporting both `netcat` cl
 
 #### ▶ Default Port (8989)
 ```bash
-go run server.go
+go run .
 ```
 Starts the server on `localhost:8989`.
 
 #### ▶ Custom Port
 ```bash
-go run server.go 1234
+go run . 1234
 ```
 Replaces `8989` with your chosen port, e.g., `1234`.
 
@@ -35,7 +35,7 @@ nc -C localhost 8989
 #### Option 2: TUI Client (Graphical Terminal UI)
 
 ```bash
-go run client.go
+go run GUI/ui_client.go
 ```
 
 - Connects to `localhost:8989` by default.
@@ -44,6 +44,21 @@ go run client.go
 - Press `Enter` to send a message, `Ctrl+C` to quit.
 
 ---
+
+#### Option 3: TUI Client (Graphical Terminal UI) Custome port 
+
+```bash
+go run GUI/ui_client.go <port>
+```
+
+- Connects to `localhost:port` 
+- Renders a UI using [gocui](https://github.com/jroimartin/gocui).
+- Input area at the bottom, scrollable chat area on top.
+- Press `Enter` to send a message, `Ctrl+C` to quit.
+
+---
+
+
 
 ## 🧑‍💻 Rename Your Name In-Chat
 
@@ -74,39 +89,7 @@ Example:
 
 ---
 
-## 🖼️ Screenshots
 
-> 📁 Make sure to create a `screenshots/` folder and place these images inside.
-
-### TUI Client
-
-![TUI](screenshots/tui-client.png)
-
-### Netcat Client
-
-![Netcat](screenshots/nc-client.png)
-
----
-
-## ⚙️ Configuration Notes
-
-- To change default host or port in the TUI client, edit this line in `client.go`:
-
-```go
-conn, err = net.Dial("tcp", "localhost:8989")
-```
-
-Replace `"localhost:8989"` with your desired server address.
-
----
-
-## 📦 Requirements
-
-- Go 1.18+
-- (Optional) Netcat (`nc`) installed on your system
-- Terminal with ANSI color support for best experience
-
----
 
 ## 🛠 Built With
 
@@ -115,12 +98,6 @@ Replace `"localhost:8989"` with your desired server address.
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License. See `LICENSE` for details.
-
----
 
 ## 🤝 Contributing
-
-Pull requests and issues are welcome! Let’s make this project even better together.
+Abrar Naser -- Salma Alzbat -- Maryam Mahdi
