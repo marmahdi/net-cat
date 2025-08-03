@@ -40,10 +40,22 @@ func handleMessages(conn net.Conn, name string) {
 			continue
 		}
 
-		if strings.HasPrefix(msg, "--rename ") {
-			newName := strings.TrimSpace(strings.TrimPrefix(msg, "--rename "))
+		// Format message with timestamp
+		timestamp := time.Now().Format("2006-01-02 15:04:05")
+		formatted := fmt.Sprintf("[%s][%s]: %s\n", timestamp, name, msg)
 
-		
+		yellow := "\033[33m"
+		reset := "\033[0m"
+		lightBlue := "\033[36m"
+
+		if strings.HasPrefix(msg, "--rename") {
+			newName := strings.TrimSpace(strings.TrimPrefix(msg, "--rename"))
+
+			if newName == "" {
+				conn.Write([]byte("Usage: --rename <newname>\n"))
+				continue
+			}
+
 			if isNameTaken(newName) {
 				conn.Write([]byte("This name is already taken.\n"))
 				continue
@@ -53,28 +65,20 @@ func handleMessages(conn net.Conn, name string) {
 			oldName := clients[conn].Name
 			clients[conn].Name = newName
 			mutex.Unlock()
-
-			announce(fmt.Sprintf("\033[33m%s has changed their name to %s\033[0m\n", oldName, newName), conn)
-
-			name = newName // update local `name` variable to reflect the change
-			conn.Write([]byte(fmt.Sprintf("[%s]: ", name)))
-			continue
-		} else if  !strings.HasPrefix(msg, "--rename ") {
-			conn.Write([]byte("Usage: --rename <newname>\n"))
+			formatNew := fmt.Sprintf(lightBlue+"%s has changed their name to %s\n"+reset, oldName, newName)
+			formatNew1 := fmt.Sprintf(lightBlue+"you changed your name to %s\n"+reset, newName)
+			announce(formatNew, conn)
+			name = newName
+			conn.Write([]byte(formatNew1))
+			// conn.Write([]byte(fmt.Sprintf("[%s]: ", name)))
 			continue
 		}
 
-		// Format message with timestamp
-		timestamp := time.Now().Format("2006-01-02 15:04:05")
-		formatted := fmt.Sprintf("[%s][%s]: %s\n", timestamp, name, msg)
-
 		announce(formatted, conn)
 
-		// // Echo message to sender
-		// conn.Write([]byte(formatted))
+		// Echo message back to sender
+		conn.Write([]byte(yellow + formatted + reset))
 
-		// // Reprint input prompt for sender
-		// conn.Write([]byte(fmt.Sprintf("[%s]: ", name)))
 	}
 }
 
@@ -91,8 +95,7 @@ func announce(message string, excludeConn net.Conn) {
 }
 
 func History(chatHistory []string) {
-
-	file, err := os.OpenFile("logs/logs.txt", os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
+	file, err := os.OpenFile("logs/logs.txt", os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
 	if err != nil {
 		fmt.Println("Cannot open log file:", err)
 		return
@@ -106,5 +109,4 @@ func History(chatHistory []string) {
 			return
 		}
 	}
-
 }
