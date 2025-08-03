@@ -1,4 +1,4 @@
-# 🧵 TCP Chat Application
+#  TCP Chat Application
 
 A simple terminal-based TCP chat system built in Go, supporting both `netcat` clients and a custom TUI (Terminal User Interface) client.
 
@@ -57,10 +57,26 @@ go run GUI/ui_client.go <port>
 - Press `Enter` to send a message, `Ctrl+C` to quit.
 
 ---
+## 🧑‍💻 Connect from difrrent computer 
+- make sure both computers are connected to the same lan 
+-run the server 
+ ```bash
+go run .
+```
+-connect as a client as mentiond before 
+-get yout ip address from the terminal 
+ ```bash
+ipconfig
+```
+- in the other computer open the terminal and place this comand 
+nc -c <ip address> 8989
+for exmple 
+ ```bash
+nc -c 196.100.1.10 8989
+```
+- Enjoy chatting
 
-
-
-## 🧑‍💻 Rename Your Name In-Chat
+## Rename Your Name In-Chat
 
 To change your display name at any time, type:
 
@@ -78,16 +94,6 @@ Example:
 
 ---
 
-## 🎨 Features
-
-- ✅ ASCII Art welcome screen
-- ✅ Support for multiple clients
-- ✅ Unique username validation
-- ✅ Timestamps and name tags for messages
-- ✅ Support for both CLI (`nc`) and TUI (`gocui`) clients
-- ✅ Colored name change and join/leave notifications (for terminals that support ANSI)
-
----
 
 
 
