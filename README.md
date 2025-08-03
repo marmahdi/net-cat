@@ -72,7 +72,7 @@ nc -C localhost 8989
 ipconfig
 ```
 - in the other computer open the terminal and place this comand 
-nc -c <ip address> 8989
+- nc -c <ipAddress> 8989
 for exmple 
  ```bash
 nc -c 196.100.1.10 8989
