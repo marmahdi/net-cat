@@ -59,15 +59,15 @@ go run GUI/ui_client.go <port>
 ---
 ## 🧑‍💻 Connect from difrrent computer 
 - make sure both computers are connected to the same lan 
--run the server 
+- run the server 
  ```bash
 go run .
 ```
--connect as a client as mentiond before 
+- connect as a client as mentiond before 
 ```bash
 nc -C localhost 8989
 ```
--get yout ip address from the terminal 
+- get yout ip address from the terminal 
  ```bash
 ipconfig
 ```
