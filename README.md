@@ -64,6 +64,9 @@ go run GUI/ui_client.go <port>
 go run .
 ```
 -connect as a client as mentiond before 
+```bash
+nc -C localhost 8989
+```
 -get yout ip address from the terminal 
  ```bash
 ipconfig
