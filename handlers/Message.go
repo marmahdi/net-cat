@@ -95,7 +95,7 @@ func announce(message string, excludeConn net.Conn) {
 }
 
 func History(chatHistory []string) {
-	file, err := os.OpenFile("logs/logs.txt", os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
+	file, err := os.OpenFile("logs/logs.txt", os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
 	if err != nil {
 		fmt.Println("Cannot open log file:", err)
 		return
